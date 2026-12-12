@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bewaar in project</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<script src="msal-browser.min.js"></script>
+<style>
+  :root{--zwart:#000;--groen:#46B267;--grijs:#A2A39B;--wit2:#F0EFE9;--wit3:#F8F7F1}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',Arial,sans-serif;font-size:14px;color:#000;background:var(--wit3)}
+  header{background:#000;color:#fff;padding:12px 14px;border-bottom:4px solid var(--groen)}
+  header b{font-size:16px} header div{color:var(--wit2);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  main{padding:12px 14px}
+  label{display:block;font-weight:600;margin:12px 0 4px}
+  select,input[type=search]{width:100%;padding:7px 8px;border:1px solid var(--grijs);background:#fff;font:inherit;border-radius:0}
+  select:disabled{background:var(--wit2);color:#6B6C66}
+  .hint{color:#6B6C66;font-size:12px;margin-top:3px}
+  .doel{margin-top:14px;padding:8px 10px;background:#fff;border-left:4px solid var(--groen);font-size:12px;word-break:break-all}
+  .chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:400}
+  button{margin-top:14px;width:100%;padding:10px;background:var(--groen);color:#000;border:0;font:inherit;font-weight:700;cursor:pointer}
+  button:disabled{background:var(--grijs);cursor:default}
+  #status{margin-top:12px;font-size:13px}
+  .ok{color:#2E7D4A} .fout{color:#C62828}
+  a{color:#2E7D4A}
+</style>
+</head>
+<body>
+<header><b>Bewaar in project</b><div id="onderwerp">…</div></header>
+<main>
+  <div id="laden">Projecten laden…</div>
+  <div id="form" style="display:none">
+    <label for="zoek">Zoeken</label>
+    <input type="search" id="zoek" placeholder="projectcode, naam of gemeente">
+    <label for="klant">Klant</label>
+    <select id="klant"></select>
+    <label for="project">Project</label>
+    <select id="project"></select>
+    <label for="opdracht">Opdracht <span style="font-weight:400">(optioneel)</span></label>
+    <select id="opdracht" disabled></select>
+    <label for="interventie">Interventie <span style="font-weight:400">(optioneel)</span></label>
+    <select id="interventie" disabled></select>
+    <div class="doel" id="doel">Kies een project.</div>
+    <label class="chk"><input type="checkbox" id="archief" checked> Mail daarna archiveren</label>
+    <div class="hint" id="archiefhint"></div>
+    <button id="bewaar" disabled>Bewaren</button>
+    <div id="status"></div>
+  </div>
+</main>
+<script src="taskpane.js"></script>
+</body>
+</html>
