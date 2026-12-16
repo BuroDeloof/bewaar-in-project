@@ -21,7 +21,13 @@ const $ = id => document.getElementById(id);
 let pca, data = { klanten: [], projecten: [], opdrachten: [], interventies: [] }, driveId;
 
 // ---------- aanmelden ----------
+let tokenBezig = null;
 async function token() {
+  // één aanvraag tegelijk: gelijktijdige oproepen wachten op dezelfde aanmelding
+  if (!tokenBezig) tokenBezig = haalToken().finally(() => { tokenBezig = null; });
+  return tokenBezig;
+}
+async function haalToken() {
   const req = { scopes: CFG.scopes };
   try {
     const acc = pca.getActiveAccount() || pca.getAllAccounts()[0];
